@@ -1,4 +1,4 @@
-#import "@preview/luisito-u:0.1.0": *
+#import "@local/luisito-u:0.1.0": *
 
 // Aquí configuras los datos de tu proyecto.
 // (El trabajo de ejemplo es inventado: sustituye los capítulos por los tuyos.)

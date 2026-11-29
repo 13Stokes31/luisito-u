@@ -16,15 +16,20 @@ science contests.
 
 ## Empezar un proyecto
 
-**En typst.app:** «Start from template» y busca `luisito-u`.
-
-**En tu ordenador:**
+La plantilla se instala desde GitHub como paquete local. Necesitas Git y
+Typst 0.13.0 o posterior. En Linux:
 
 ```bash
-typst init @preview/luisito-u mi-proyecto
+ruta_paquete="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/luisito-u"
+mkdir -p "$ruta_paquete"
+git clone https://github.com/13Stokes31/luisito-u.git "$ruta_paquete/0.1.0"
+typst init @local/luisito-u:0.1.0 mi-proyecto
 cd mi-proyecto
 typst compile main.typ
 ```
+
+En otros sistemas, coloca la copia del repositorio en `local/luisito-u/0.1.0`
+dentro de la carpeta de paquetes de Typst. [Rutas de los paquetes locales](https://github.com/typst/packages#local-packages)
 
 Se crea esta estructura:
 

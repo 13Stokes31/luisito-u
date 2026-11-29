@@ -112,8 +112,8 @@
 
   // Salto de sección: solo fuerza página impar si se imprime a doble cara
   let salto = () => pagebreak(weak: true, to: if doble-cara { "odd" } else { none })
-  // A doble cara el número de página va al lado exterior; a una cara, a la derecha
-  let lado-de(pagina) = if doble-cara and calc.even(pagina) { left } else { right }
+  // El margen exterior depende de la página física aunque se reinicie el contador.
+  let lado-del-pie() = if doble-cara and calc.even(here().page()) { left } else { right }
 
   set page(margin: 2.5cm)
   set text(tamano-fuente, font: fuente, lang: "es", hyphenate: false)
@@ -165,10 +165,7 @@
   // Numeración romana para las páginas iniciales y el índice
   set par(justify: true, leading: interlineado)
   counter(page).update(1)
-  set page(numbering: "I", footer: context {
-    let pagina = counter(page).get().first()
-    align(lado-de(pagina), counter(page).display("I"))
-  })
+  set page(numbering: "I", footer: context align(lado-del-pie(), counter(page).display("I")))
 
   // Estilos de encabezado (capítulos y títulos de índice y listas)
   show heading.where(level: 1): it => [
@@ -247,10 +244,7 @@
   // Cuerpo del documento: numeración arábiga y sangría en la primera línea
   set page(
     numbering: "1",
-    footer: context {
-      let pagina = counter(page).get().first()
-      align(lado-de(pagina), counter(page).display("1"))
-    },
+    footer: context align(lado-del-pie(), counter(page).display("1")),
   )
   counter(page).update(1)
   set par(first-line-indent: (amount: 1.5em, all: true))

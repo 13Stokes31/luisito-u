@@ -3,25 +3,21 @@
 Comprobaciones manuales: cosas ya hechas que falta verificar a mano. Se marcan al
 comprobarlas.
 
-## Probar sin publicar
+## Instalación para las pruebas
 
-Para probar la plantilla sin publicarla, se instala como paquete local:
-
-```bash
-mkdir -p ~/.local/share/typst/packages/local/luisito-u
-ln -sfn ~/Proyectos/luisito-u ~/.local/share/typst/packages/local/luisito-u/0.1.0
-typst init @local/luisito-u:0.1.0 prueba
-```
-
-El `main.typ` creado así importa `@preview/luisito-u:0.1.0`: cambia `@preview` por
-`@local` mientras no esté publicada. Las comprobaciones manuales están en
-`TESTING.md` y lo pendiente, en `ROADMAP.md`.
+Sigue la [instalación local del README](README.md#empezar-un-proyecto). Puedes
+usar una carpeta de paquetes temporal con `--package-path` si quieres aislar
+las pruebas de los paquetes habituales.
 
 ## 0.1.0
 
-- [ ] **Instalación local.** `typst init @local/luisito-u:0.1.0 prueba`, cambiar el
-      import del `main.typ` a `@local/luisito-u:0.1.0` y compilar: sale el PDF de
-      ejemplo sin errores.
+- [x] **Instalación local.** `typst init @local/luisito-u:0.1.0 prueba` y
+      `typst compile main.typ` desde la carpeta del proyecto generan el ejemplo
+      de 20 páginas con Typst 0.15.1.
+- [x] **Impresión a doble cara.** Con `doble-cara: true`, los números quedan
+      a la izquierda en las páginas físicas pares y a la derecha en las
+      impares, también al pasar de romanos a arábigos. Con `doble-cara: false`,
+      todos quedan a la derecha.
 - [ ] **Portada fiel al proyecto original.** Comparar con el PDF del alumno (carpeta
       «Plantilla Universidad San Luis» en Descargas): título grande en mayúsculas,
       Autores/Tutor/Centro abajo a la izquierda, convocatoria y logo al pie.
@@ -29,8 +25,8 @@ El `main.typ` creado así importa `@preview/luisito-u:0.1.0`: cambia `@preview` 
       en verde; páginas iniciales con el título centrado en versalitas.
 - [ ] **Anexos.** «Anexo I. Tablas de medidas», «Tabla I.1», y en el Capítulo 3 las
       citas «Anexo I» y «Anexo II» enlazan a su anexo.
-- [ ] **Contador de palabras.** Con `contar-palabras: true` sale «Extensión del
-      trabajo: 5695 palabras» debajo del índice.
+- [x] **Contador de palabras.** Con `contar-palabras: true` sale «Extensión del
+      trabajo: 1653 palabras» debajo del índice del ejemplo actual.
 - [ ] **Intercambio con visillos-excelencia.** El `main.typ` de visillos compila con
       luisito-u cambiando solo el import, y al revés.
 - [ ] **Fuentes.** Por defecto todo sale en Libertinus Serif y sin avisos. Al
